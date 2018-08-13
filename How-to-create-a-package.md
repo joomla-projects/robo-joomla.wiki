@@ -1,4 +1,5 @@
-1) Create a directory in src/Task/Dog
+1) Create a directory src/Task/Dog
+
 2) Create a Task.php in the directory
 ```php
 
@@ -43,4 +44,28 @@ class DogDoSomething extends JoomlaTask
 	}
 }
 
+```
+4) Create a file src/Robo/Plugin/Commands/DogCommands.php
+
+```php
+
+namespace JoomlaRobo\Robo\Plugin\Commands;
+
+class DogCommands extends \Robo\Tasks
+{
+    use \JoomlaRobo\Task\Scaffold\Tasks;
+
+    /**
+     * Do Dog Command 
+     * 
+     * @command Dog:DoSometing
+     * 
+     * @param string $param
+     */    
+    public function Component($param) 
+    {
+        $this->taskDogDoSomething($param)
+            ->run();
+    }
+}
 ```
